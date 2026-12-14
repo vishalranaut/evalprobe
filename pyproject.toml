@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalprobe"
+version = "0.1.0"
+description = "Statistical LLM evaluation and regression gating engine with content-addressed caching."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+evalprobe = "evalprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

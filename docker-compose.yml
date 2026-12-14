@@ -1,0 +1,4 @@
+services:
+  evalprobe:
+    build: .
+    command: ["demo"]
