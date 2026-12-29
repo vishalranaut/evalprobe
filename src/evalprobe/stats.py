@@ -33,6 +33,10 @@ def paired_bootstrap_ci(
 ) -> BootstrapResult:
     if len(baseline_scores) != len(candidate_scores) or not baseline_scores:
         raise ValueError("Score lists must be non-empty and equal length")
+    if not isinstance(n_resamples, int) or n_resamples < 1:
+        raise ValueError("n_resamples must be a positive integer")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between zero and one, exclusive")
     n = len(baseline_scores)
     diffs = [c - b for b, c in zip(baseline_scores, candidate_scores)]
     mean_diff = sum(diffs) / n
